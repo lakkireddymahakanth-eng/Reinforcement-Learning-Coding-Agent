@@ -1,7 +1,7 @@
 import pytest
 from solution import solve
 
-CASES = [(['[({})]'], True)]
+CASES = [(['[({})]'], True), (['{{[()]}{{}}}{[()]()}([]}[]'], False), (['[]({()}[])[()][]'], True)]
 
 @pytest.mark.parametrize(('args', 'expected'), CASES)
 def test_solve(args, expected):

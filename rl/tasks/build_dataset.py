@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import copy
 import json
 import random
 import shutil
@@ -7,10 +8,14 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
+from rl.tasks.generators import GENERATORS
 from rl.tasks.problem_bank import EVAL_PROBLEMS, TRAIN_PROBLEMS, Problem
+from rl.tasks.quality import hidden_suite_problems
 
 ROOT = Path(__file__).resolve().parent
 CASES = list[tuple[list, object]]
+EXTRA_VISIBLE_CASES = 2
+GENERATED_HIDDEN_CASES = 12
 
 
 @dataclass(frozen=True)
@@ -355,10 +360,64 @@ def _render_tests(cases: CASES) -> str:
     )
 
 
+def _reference_function(template: TaskTemplate) -> Callable[..., object]:
+    namespace: dict[str, object] = {"__name__": f"reference_{template.name}"}
+    exec(compile(template.reference, f"<reference {template.name}>", "exec"), namespace)
+    solve = namespace["solve"]
+    if not callable(solve):
+        raise RuntimeError(f"Reference for {template.name} does not define solve().")
+    return solve
+
+
+def expand_cases(split: str, template: TaskTemplate, seed: int) -> tuple[CASES, CASES]:
+    """Return (visible, hidden) cases: hand-written cases plus reference-checked fuzz cases."""
+    base = template.make_cases(seed)
+    generator = GENERATORS.get(template.name)
+    if generator is None:
+        raise RuntimeError(f"No input generator registered for {template.name}.")
+    reference = _reference_function(template)
+    rng = random.Random(f"{split}:{template.name}:{seed}")
+    seen = {repr(args) for args, _ in base}
+    wanted = EXTRA_VISIBLE_CASES + GENERATED_HIDDEN_CASES
+    # Build a large pool, then pick round-robin across distinct outputs so no single
+    # constant answer (e.g. always False / always -1) can pass most hidden cases.
+    buckets: dict[str, CASES] = {}
+    echo_cases: CASES = []
+    pool_size = 0
+    for _ in range(wanted * 80):
+        if pool_size >= wanted * 6:
+            break
+        args = list(generator(rng))
+        key = repr(args)
+        if key in seen:
+            continue
+        seen.add(key)
+        case = (args, reference(*copy.deepcopy(args)))
+        pool_size += 1
+        if args and case[0][0] == case[1]:
+            echo_cases.append(case)  # input echoed back unchanged; keep these rare
+        else:
+            buckets.setdefault(repr(case[1]), []).append(case)
+    order = list(buckets.values())
+    rng.shuffle(order)
+    generated: CASES = []
+    while len(generated) < wanted and any(order):
+        for bucket in order:
+            if bucket and len(generated) < wanted:
+                generated.append(bucket.pop(0))
+    generated += echo_cases[: max(0, min(wanted - len(generated), wanted // 4))]
+    visible = base[:1] + generated[:EXTRA_VISIBLE_CASES]
+    hidden = base[1:] + generated[EXTRA_VISIBLE_CASES:]
+    problems = hidden_suite_problems(hidden)
+    if problems:
+        raise RuntimeError(f"Weak hidden tests for {template.name}: {'; '.join(problems)}")
+    return visible, hidden
+
+
 def _build_task(split: str, template: TaskTemplate, variant: int) -> dict[str, str]:
     task_id = f"{template.name}-{variant:03d}"
-    cases = template.make_cases(variant + (1000 if split == "eval" else 0))
-    example_args, example_expected = cases[0]
+    visible, hidden = expand_cases(split, template, variant + (1000 if split == "eval" else 0))
+    example_args, example_expected = visible[0]
     prompt = (
         f"# Task: {task_id}\n\n{template.description}\n\n"
         f"Implement `{template.signature}` in `solution.py`.\n"
@@ -377,8 +436,8 @@ def _build_task(split: str, template: TaskTemplate, variant: int) -> dict[str, s
             "    raise NotImplementedError\n"
         ),
         "reference": template.reference,
-        "visible_tests": _render_tests(cases[:1]),
-        "hidden_tests": _render_tests(cases[1:]),
+        "visible_tests": _render_tests(visible),
+        "hidden_tests": _render_tests(hidden),
     }
 
 
@@ -455,7 +514,7 @@ def build_dataset(root: Path = ROOT) -> dict:
             shutil.rmtree(stale)
 
     manifest = {
-        "schema_version": 2,
+        "schema_version": 3,
         "generated_from": "originally authored, distinct coding problems",
         "train_count": sum(row["split"] == "train" for row in records),
         "eval_count": sum(row["split"] == "eval" for row in records),

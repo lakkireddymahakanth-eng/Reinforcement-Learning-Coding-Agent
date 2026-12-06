@@ -35,7 +35,7 @@ def test_environment_runs_hidden_tests_and_logs_trajectory(tmp_path: Path):
     assert terminated and not truncated
     assert reward > 0
     assert result["hidden_pass_rate"] == 1.0
-    assert result["hidden_total"] == 1
+    assert result["hidden_total"] >= 8
     records = [json.loads(line) for line in trajectory.read_text().splitlines()]
     assert records[-1]["reward"] == reward
     assert records[-1]["action"] == "submit"

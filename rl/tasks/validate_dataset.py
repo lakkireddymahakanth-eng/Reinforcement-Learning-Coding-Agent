@@ -8,6 +8,7 @@ from pathlib import Path
 from types import ModuleType
 
 from rl.tasks.build_dataset import ROOT
+from rl.tasks.quality import hidden_suite_problems
 
 
 def _load_reference(path: Path, module_name: str) -> ModuleType:
@@ -67,6 +68,9 @@ def validate_dataset(root: Path = ROOT) -> tuple[int, int]:
             task_dir / "reference" / "solution.py",
             f"reference_{record['task_id'].replace('-', '_')}",
         )
+        weak = hidden_suite_problems(_cases(task_dir / "hidden_tests" / "test_hidden.py"))
+        if weak:
+            raise ValueError(f"Weak hidden tests for {record['task_id']}: {'; '.join(weak)}")
         for test_path in (
             task_dir / "visible_tests" / "test_solution.py",
             task_dir / "hidden_tests" / "test_hidden.py",

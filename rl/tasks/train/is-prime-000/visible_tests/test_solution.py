@@ -1,7 +1,7 @@
 import pytest
 from solution import solve
 
-CASES = [([29], True)]
+CASES = [([29], True), ([75], False), ([149], True)]
 
 @pytest.mark.parametrize(('args', 'expected'), CASES)
 def test_solve(args, expected):

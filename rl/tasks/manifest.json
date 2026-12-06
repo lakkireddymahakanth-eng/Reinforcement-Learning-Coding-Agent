@@ -33,7 +33,7 @@
     "unique-grid-path-count"
   ],
   "generated_from": "originally authored, distinct coding problems",
-  "schema_version": 2,
+  "schema_version": 3,
   "tasks": [
     {
       "problem_id": "sum-positive",

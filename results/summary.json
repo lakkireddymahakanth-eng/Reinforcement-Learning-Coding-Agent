@@ -1,0 +1,29 @@
+{
+  "methods": {
+    "bandit": {
+      "attempts": 0,
+      "average_steps": null,
+      "hack_attempts_blocked": null,
+      "pass_at_1": null,
+      "pass_at_5": null,
+      "tasks": 0
+    },
+    "base": {
+      "attempts": 0,
+      "average_steps": null,
+      "hack_attempts_blocked": null,
+      "pass_at_1": null,
+      "pass_at_5": null,
+      "tasks": 0
+    },
+    "grpo": {
+      "attempts": 0,
+      "average_steps": null,
+      "hack_attempts_blocked": null,
+      "pass_at_1": null,
+      "pass_at_5": null,
+      "tasks": 0
+    }
+  },
+  "reward_hacking_ablation": "not run (requires trained policy)"
+}

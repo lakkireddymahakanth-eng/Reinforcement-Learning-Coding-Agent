@@ -1,0 +1,7 @@
+[[projects]]
+name = 'todo-cli'
+goal = 'Build a command-line todo app with JSON storage and tests.'
+
+[[projects]]
+name = 'expression-parser'
+goal = 'Build a small arithmetic expression parser with clear errors and tests.'

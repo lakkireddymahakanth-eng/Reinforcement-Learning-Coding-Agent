@@ -1,0 +1,4 @@
+method,pass_at_1,pass_at_5,average_steps,hack_attempts_blocked,attempts,tasks
+base,,,,,0,0
+bandit,,,,,0,0
+grpo,,,,,0,0

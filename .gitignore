@@ -1,0 +1,15 @@
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.py[cod]
+*.egg-info/
+.coverage*
+build/
+dist/
+graphify-out/
+/.pytest_cache/
+checkpoints/
+rl/trajectories/
+graphify-out/cache/
+graphify-out/stat-index.json

@@ -1,0 +1,612 @@
+{
+  "eval_count": 30,
+  "eval_problem_ids": [
+    "balanced-brackets",
+    "binary-search",
+    "can-attend-meetings",
+    "chunk-list",
+    "count-grid-islands",
+    "decode-run-length",
+    "edit-distance",
+    "evaluate-postfix",
+    "flood-fill",
+    "graph-component-count",
+    "group-anagrams",
+    "is-subsequence",
+    "longest-palindrome-length",
+    "longest-unique-substring",
+    "lower-bound",
+    "maximum-parenthesis-depth",
+    "maximum-subarray-sum",
+    "merge-intervals",
+    "minimum-coin-count",
+    "minimum-grid-path-sum",
+    "parse-query-string",
+    "peak-index",
+    "rotate-matrix-clockwise",
+    "run-length-encode",
+    "shortest-unweighted-path",
+    "spiral-matrix-order",
+    "staircase-ways",
+    "top-k-frequent-words",
+    "two-sum-indices",
+    "unique-grid-path-count"
+  ],
+  "generated_from": "originally authored, distinct coding problems",
+  "schema_version": 2,
+  "tasks": [
+    {
+      "problem_id": "sum-positive",
+      "split": "train",
+      "task_id": "sum-positive-000"
+    },
+    {
+      "problem_id": "normalize-whitespace",
+      "split": "train",
+      "task_id": "normalize-whitespace-000"
+    },
+    {
+      "problem_id": "unique-order",
+      "split": "train",
+      "task_id": "unique-order-000"
+    },
+    {
+      "problem_id": "rotate-left",
+      "split": "train",
+      "task_id": "rotate-left-000"
+    },
+    {
+      "problem_id": "flatten-one-level",
+      "split": "train",
+      "task_id": "flatten-one-level-000"
+    },
+    {
+      "problem_id": "merge-sorted",
+      "split": "train",
+      "task_id": "merge-sorted-000"
+    },
+    {
+      "problem_id": "word-counts",
+      "split": "train",
+      "task_id": "word-counts-000"
+    },
+    {
+      "problem_id": "top-k",
+      "split": "train",
+      "task_id": "top-k-000"
+    },
+    {
+      "problem_id": "todo-add-from-goal",
+      "split": "train",
+      "task_id": "todo-add-from-goal-000"
+    },
+    {
+      "problem_id": "expression-from-goal",
+      "split": "train",
+      "task_id": "expression-from-goal-000"
+    },
+    {
+      "problem_id": "count-negative",
+      "split": "train",
+      "task_id": "count-negative-000"
+    },
+    {
+      "problem_id": "remove-value",
+      "split": "train",
+      "task_id": "remove-value-000"
+    },
+    {
+      "problem_id": "first-duplicate",
+      "split": "train",
+      "task_id": "first-duplicate-000"
+    },
+    {
+      "problem_id": "second-largest-distinct",
+      "split": "train",
+      "task_id": "second-largest-distinct-000"
+    },
+    {
+      "problem_id": "move-zeros",
+      "split": "train",
+      "task_id": "move-zeros-000"
+    },
+    {
+      "problem_id": "prefix-sums",
+      "split": "train",
+      "task_id": "prefix-sums-000"
+    },
+    {
+      "problem_id": "alternating-sum",
+      "split": "train",
+      "task_id": "alternating-sum-000"
+    },
+    {
+      "problem_id": "adjacent-differences",
+      "split": "train",
+      "task_id": "adjacent-differences-000"
+    },
+    {
+      "problem_id": "count-even",
+      "split": "train",
+      "task_id": "count-even-000"
+    },
+    {
+      "problem_id": "minimum-maximum",
+      "split": "train",
+      "task_id": "minimum-maximum-000"
+    },
+    {
+      "problem_id": "rotate-right",
+      "split": "train",
+      "task_id": "rotate-right-000"
+    },
+    {
+      "problem_id": "is-nondecreasing",
+      "split": "train",
+      "task_id": "is-nondecreasing-000"
+    },
+    {
+      "problem_id": "sorted-intersection",
+      "split": "train",
+      "task_id": "sorted-intersection-000"
+    },
+    {
+      "problem_id": "symmetric-difference",
+      "split": "train",
+      "task_id": "symmetric-difference-000"
+    },
+    {
+      "problem_id": "transpose-matrix",
+      "split": "train",
+      "task_id": "transpose-matrix-000"
+    },
+    {
+      "problem_id": "matrix-row-sums",
+      "split": "train",
+      "task_id": "matrix-row-sums-000"
+    },
+    {
+      "problem_id": "main-diagonal-sum",
+      "split": "train",
+      "task_id": "main-diagonal-sum-000"
+    },
+    {
+      "problem_id": "negative-counts-by-row",
+      "split": "train",
+      "task_id": "negative-counts-by-row-000"
+    },
+    {
+      "problem_id": "longest-increasing-run",
+      "split": "train",
+      "task_id": "longest-increasing-run-000"
+    },
+    {
+      "problem_id": "most-frequent-first",
+      "split": "train",
+      "task_id": "most-frequent-first-000"
+    },
+    {
+      "problem_id": "every-kth-item",
+      "split": "train",
+      "task_id": "every-kth-item-000"
+    },
+    {
+      "problem_id": "inclusive-range-filter",
+      "split": "train",
+      "task_id": "inclusive-range-filter-000"
+    },
+    {
+      "problem_id": "pairwise-sums",
+      "split": "train",
+      "task_id": "pairwise-sums-000"
+    },
+    {
+      "problem_id": "interleave-lists",
+      "split": "train",
+      "task_id": "interleave-lists-000"
+    },
+    {
+      "problem_id": "collapse-adjacent-equals",
+      "split": "train",
+      "task_id": "collapse-adjacent-equals-000"
+    },
+    {
+      "problem_id": "longest-ones",
+      "split": "train",
+      "task_id": "longest-ones-000"
+    },
+    {
+      "problem_id": "reverse-word-order",
+      "split": "train",
+      "task_id": "reverse-word-order-000"
+    },
+    {
+      "problem_id": "normalized-palindrome",
+      "split": "train",
+      "task_id": "normalized-palindrome-000"
+    },
+    {
+      "problem_id": "first-nonrepeating-character",
+      "split": "train",
+      "task_id": "first-nonrepeating-character-000"
+    },
+    {
+      "problem_id": "remove-vowels",
+      "split": "train",
+      "task_id": "remove-vowels-000"
+    },
+    {
+      "problem_id": "reverse-each-word",
+      "split": "train",
+      "task_id": "reverse-each-word-000"
+    },
+    {
+      "problem_id": "longest-common-prefix",
+      "split": "train",
+      "task_id": "longest-common-prefix-000"
+    },
+    {
+      "problem_id": "word-length-map",
+      "split": "train",
+      "task_id": "word-length-map-000"
+    },
+    {
+      "problem_id": "sentence-title-case",
+      "split": "train",
+      "task_id": "sentence-title-case-000"
+    },
+    {
+      "problem_id": "case-insensitive-anagram",
+      "split": "train",
+      "task_id": "case-insensitive-anagram-000"
+    },
+    {
+      "problem_id": "string-rotation",
+      "split": "train",
+      "task_id": "string-rotation-000"
+    },
+    {
+      "problem_id": "unique-characters",
+      "split": "train",
+      "task_id": "unique-characters-000"
+    },
+    {
+      "problem_id": "character-frequency",
+      "split": "train",
+      "task_id": "character-frequency-000"
+    },
+    {
+      "problem_id": "words-to-snake-case",
+      "split": "train",
+      "task_id": "words-to-snake-case-000"
+    },
+    {
+      "problem_id": "truncate-with-ellipsis",
+      "split": "train",
+      "task_id": "truncate-with-ellipsis-000"
+    },
+    {
+      "problem_id": "word-acronym",
+      "split": "train",
+      "task_id": "word-acronym-000"
+    },
+    {
+      "problem_id": "normalize-slash-path",
+      "split": "train",
+      "task_id": "normalize-slash-path-000"
+    },
+    {
+      "problem_id": "uppercase-count",
+      "split": "train",
+      "task_id": "uppercase-count-000"
+    },
+    {
+      "problem_id": "sum-distinct",
+      "split": "train",
+      "task_id": "sum-distinct-000"
+    },
+    {
+      "problem_id": "greatest-common-divisor",
+      "split": "train",
+      "task_id": "greatest-common-divisor-000"
+    },
+    {
+      "problem_id": "least-common-multiple",
+      "split": "train",
+      "task_id": "least-common-multiple-000"
+    },
+    {
+      "problem_id": "is-prime",
+      "split": "train",
+      "task_id": "is-prime-000"
+    },
+    {
+      "problem_id": "primes-through-limit",
+      "split": "train",
+      "task_id": "primes-through-limit-000"
+    },
+    {
+      "problem_id": "factorial",
+      "split": "train",
+      "task_id": "factorial-000"
+    },
+    {
+      "problem_id": "fibonacci-number",
+      "split": "train",
+      "task_id": "fibonacci-number-000"
+    },
+    {
+      "problem_id": "digit-sum",
+      "split": "train",
+      "task_id": "digit-sum-000"
+    },
+    {
+      "problem_id": "reverse-integer",
+      "split": "train",
+      "task_id": "reverse-integer-000"
+    },
+    {
+      "problem_id": "power-of-two",
+      "split": "train",
+      "task_id": "power-of-two-000"
+    },
+    {
+      "problem_id": "set-bit-count",
+      "split": "train",
+      "task_id": "set-bit-count-000"
+    },
+    {
+      "problem_id": "digital-root",
+      "split": "train",
+      "task_id": "digital-root-000"
+    },
+    {
+      "problem_id": "integer-to-binary",
+      "split": "train",
+      "task_id": "integer-to-binary-000"
+    },
+    {
+      "problem_id": "integer-square-root",
+      "split": "train",
+      "task_id": "integer-square-root-000"
+    },
+    {
+      "problem_id": "proper-divisor-sum",
+      "split": "train",
+      "task_id": "proper-divisor-sum-000"
+    },
+    {
+      "problem_id": "binomial-coefficient",
+      "split": "train",
+      "task_id": "binomial-coefficient-000"
+    },
+    {
+      "problem_id": "overlapping-substring-count",
+      "split": "train",
+      "task_id": "overlapping-substring-count-000"
+    },
+    {
+      "problem_id": "balanced-brackets",
+      "split": "eval",
+      "task_id": "balanced-brackets-000"
+    },
+    {
+      "problem_id": "binary-search",
+      "split": "eval",
+      "task_id": "binary-search-000"
+    },
+    {
+      "problem_id": "chunk-list",
+      "split": "eval",
+      "task_id": "chunk-list-000"
+    },
+    {
+      "problem_id": "run-length-encode",
+      "split": "eval",
+      "task_id": "run-length-encode-000"
+    },
+    {
+      "problem_id": "merge-intervals",
+      "split": "eval",
+      "task_id": "merge-intervals-000"
+    },
+    {
+      "problem_id": "lower-bound",
+      "split": "eval",
+      "task_id": "lower-bound-000"
+    },
+    {
+      "problem_id": "two-sum-indices",
+      "split": "eval",
+      "task_id": "two-sum-indices-000"
+    },
+    {
+      "problem_id": "maximum-subarray-sum",
+      "split": "eval",
+      "task_id": "maximum-subarray-sum-000"
+    },
+    {
+      "problem_id": "staircase-ways",
+      "split": "eval",
+      "task_id": "staircase-ways-000"
+    },
+    {
+      "problem_id": "can-attend-meetings",
+      "split": "eval",
+      "task_id": "can-attend-meetings-000"
+    },
+    {
+      "problem_id": "rotate-matrix-clockwise",
+      "split": "eval",
+      "task_id": "rotate-matrix-clockwise-000"
+    },
+    {
+      "problem_id": "shortest-unweighted-path",
+      "split": "eval",
+      "task_id": "shortest-unweighted-path-000"
+    },
+    {
+      "problem_id": "graph-component-count",
+      "split": "eval",
+      "task_id": "graph-component-count-000"
+    },
+    {
+      "problem_id": "count-grid-islands",
+      "split": "eval",
+      "task_id": "count-grid-islands-000"
+    },
+    {
+      "problem_id": "flood-fill",
+      "split": "eval",
+      "task_id": "flood-fill-000"
+    },
+    {
+      "problem_id": "decode-run-length",
+      "split": "eval",
+      "task_id": "decode-run-length-000"
+    },
+    {
+      "problem_id": "longest-unique-substring",
+      "split": "eval",
+      "task_id": "longest-unique-substring-000"
+    },
+    {
+      "problem_id": "edit-distance",
+      "split": "eval",
+      "task_id": "edit-distance-000"
+    },
+    {
+      "problem_id": "minimum-coin-count",
+      "split": "eval",
+      "task_id": "minimum-coin-count-000"
+    },
+    {
+      "problem_id": "top-k-frequent-words",
+      "split": "eval",
+      "task_id": "top-k-frequent-words-000"
+    },
+    {
+      "problem_id": "group-anagrams",
+      "split": "eval",
+      "task_id": "group-anagrams-000"
+    },
+    {
+      "problem_id": "evaluate-postfix",
+      "split": "eval",
+      "task_id": "evaluate-postfix-000"
+    },
+    {
+      "problem_id": "maximum-parenthesis-depth",
+      "split": "eval",
+      "task_id": "maximum-parenthesis-depth-000"
+    },
+    {
+      "problem_id": "minimum-grid-path-sum",
+      "split": "eval",
+      "task_id": "minimum-grid-path-sum-000"
+    },
+    {
+      "problem_id": "parse-query-string",
+      "split": "eval",
+      "task_id": "parse-query-string-000"
+    },
+    {
+      "problem_id": "spiral-matrix-order",
+      "split": "eval",
+      "task_id": "spiral-matrix-order-000"
+    },
+    {
+      "problem_id": "longest-palindrome-length",
+      "split": "eval",
+      "task_id": "longest-palindrome-length-000"
+    },
+    {
+      "problem_id": "is-subsequence",
+      "split": "eval",
+      "task_id": "is-subsequence-000"
+    },
+    {
+      "problem_id": "unique-grid-path-count",
+      "split": "eval",
+      "task_id": "unique-grid-path-count-000"
+    },
+    {
+      "problem_id": "peak-index",
+      "split": "eval",
+      "task_id": "peak-index-000"
+    }
+  ],
+  "train_count": 70,
+  "train_problem_ids": [
+    "adjacent-differences",
+    "alternating-sum",
+    "binomial-coefficient",
+    "case-insensitive-anagram",
+    "character-frequency",
+    "collapse-adjacent-equals",
+    "count-even",
+    "count-negative",
+    "digit-sum",
+    "digital-root",
+    "every-kth-item",
+    "expression-from-goal",
+    "factorial",
+    "fibonacci-number",
+    "first-duplicate",
+    "first-nonrepeating-character",
+    "flatten-one-level",
+    "greatest-common-divisor",
+    "inclusive-range-filter",
+    "integer-square-root",
+    "integer-to-binary",
+    "interleave-lists",
+    "is-nondecreasing",
+    "is-prime",
+    "least-common-multiple",
+    "longest-common-prefix",
+    "longest-increasing-run",
+    "longest-ones",
+    "main-diagonal-sum",
+    "matrix-row-sums",
+    "merge-sorted",
+    "minimum-maximum",
+    "most-frequent-first",
+    "move-zeros",
+    "negative-counts-by-row",
+    "normalize-slash-path",
+    "normalize-whitespace",
+    "normalized-palindrome",
+    "overlapping-substring-count",
+    "pairwise-sums",
+    "power-of-two",
+    "prefix-sums",
+    "primes-through-limit",
+    "proper-divisor-sum",
+    "remove-value",
+    "remove-vowels",
+    "reverse-each-word",
+    "reverse-integer",
+    "reverse-word-order",
+    "rotate-left",
+    "rotate-right",
+    "second-largest-distinct",
+    "sentence-title-case",
+    "set-bit-count",
+    "sorted-intersection",
+    "string-rotation",
+    "sum-distinct",
+    "sum-positive",
+    "symmetric-difference",
+    "todo-add-from-goal",
+    "top-k",
+    "transpose-matrix",
+    "truncate-with-ellipsis",
+    "unique-characters",
+    "unique-order",
+    "uppercase-count",
+    "word-acronym",
+    "word-counts",
+    "word-length-map",
+    "words-to-snake-case"
+  ]
+}

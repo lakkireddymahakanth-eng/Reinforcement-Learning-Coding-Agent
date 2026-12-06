@@ -11,9 +11,11 @@ and no cached model weights.
 
 - [x] Move `autocon-lab/` (an unrelated AutoCon paper reproduction) into its own local repo at `C:\Lakki_projects_VSCODE\autocon-lab`.
 - [x] Add `.mypy_cache/` and `.ruff_cache/` to `.gitignore`.
-- [ ] Make the first commit (the repo has none yet); push to its own GitHub repo.
-      No remote is configured; the repository URL/name and visibility still need to
-      be selected before publishing.
+- [x] Create the first local commit on `main` (`71c0d8d`).
+- [ ] Push to its own GitHub repo.
+      No remote is configured, GitHub CLI is not installed, and no new-repository
+      creation tool is available here. An existing remote URL or a newly created
+      repository URL is needed before publishing.
 
 ## 2. Install Docker (Windows, ~30 min)
 
